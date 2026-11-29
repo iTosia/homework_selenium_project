@@ -30,10 +30,23 @@ try:
     cart_qty = driver.find_element(By.CLASS_NAME, "cart-qty")
     ico_wishlist = driver.find_element(By.CLASS_NAME, "ico-wishlist")
 
-    # By: Attribute
-    # ->
-
     # By: Name
+    search_input = driver.find_element(By.NAME, "q")
+    newsletter_email_input = driver.find_element(By.NAME, "NewsletterEmail")
+    input_poll_answers_1 = driver.find_element(By.NAME, "pollanswers-1")
+    input_poll_answers_2 = driver.find_element(By.NAME, "pollanswers-2")
+    input_poll_answers_3 = driver.find_element(By.NAME, "pollanswers-3")
+    input_poll_answers_4 = driver.find_element(By.NAME, "pollanswers-4")
+
+    # By: Attribute
+    search_store_input = driver.find_element(By.CSS_SELECTOR, "[value='Search store']")
+    register = driver.find_element(By.CSS_SELECTOR, "[href='/register']")
+    login = driver.find_element(By.CSS_SELECTOR, "[href='/login']")
+    cart = driver.find_element(By.CSS_SELECTOR, "[href='/cart']")
+    wishlist = driver.find_element(By.CSS_SELECTOR, "[href='/wishlist']")
+    view_all = driver.find_element(By.CSS_SELECTOR, "[href='/producttag/all']")
+    vote_btn = driver.find_element(By.CSS_SELECTOR, "[value='Vote']")
+
     # By: XPATH
 
 finally:
