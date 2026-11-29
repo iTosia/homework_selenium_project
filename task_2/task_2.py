@@ -48,6 +48,13 @@ try:
     vote_btn = driver.find_element(By.CSS_SELECTOR, "[value='Vote']")
 
     # By: XPATH
+    inputs = driver.find_elements(By.XPATH, "//input")
+    parent_div = driver.find_element(By.XPATH, "//h2/parent::div")
+    title_div = driver.find_element(By.XPATH, "//div[@class='title']")
+    top_cart_link_element = driver.find_element(By.XPATH, "//*[@id='topcartlink']")
+    text_input = driver.find_element(By.XPATH, "//*[@type='text']")
+    nice_link = driver.find_element(By.XPATH, "//*[@href='/producttag/1/nice']")
+    radio_btns = driver.find_elements(By.XPATH, "//input[@type='radio']")
 
 finally:
     driver.quit()
