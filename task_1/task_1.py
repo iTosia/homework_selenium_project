@@ -3,6 +3,16 @@ from selenium.webdriver.common.by import By
 
 driver = webdriver.Chrome()
 
+def compare_of_elements(tag_name, css_selector):
+    elements_by_tag = driver.find_elements(By.TAG_NAME, tag_name)
+    elements_by_css = driver.find_elements(By.CSS_SELECTOR, css_selector)
+
+    print(f"Elements of '{tag_name}' found by TAG_NAME:", len(elements_by_tag))
+    print(f"Elements of '{css_selector}' found by CSS_SELECTOR:", len(elements_by_css))
+
+    print("Results are equal:", len(elements_by_tag) == len(elements_by_css))
+    print('-'*50) # separator
+
 try:
     driver.get("https://demowebshop.tricentis.com/")
 
@@ -29,6 +39,14 @@ try:
     poll_display_text = driver.find_element(By.CSS_SELECTOR, ".poll-display-text")
     cart_label = driver.find_element(By.CSS_SELECTOR, ".cart-label")
     footer = driver.find_element(By.CSS_SELECTOR, ".footer")
+
+    # Comparison: TAG_NAME vs CSS_SELECTOR
+    compare_of_elements("img", "img")
+    compare_of_elements("ul", "ul")
+    compare_of_elements("li", "li")
+    compare_of_elements("span", "span")
+    compare_of_elements("h2", "h2")
+
 
 finally:
     driver.quit()
