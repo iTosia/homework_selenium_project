@@ -7,11 +7,11 @@ def compare_of_elements(tag_name, css_selector):
     elements_by_tag = driver.find_elements(By.TAG_NAME, tag_name)
     elements_by_css = driver.find_elements(By.CSS_SELECTOR, css_selector)
 
-    print(f"Elements of '{tag_name}' found by TAG_NAME:", len(elements_by_tag))
-    print(f"Elements of '{css_selector}' found by CSS_SELECTOR:", len(elements_by_css))
-
-    print("Results are equal:", len(elements_by_tag) == len(elements_by_css))
-    print('-'*50) # separator
+    assert len(elements_by_tag) == len(elements_by_css), (
+        f"Elements count mismatch! "
+        f"TAG_NAME '{tag_name}': {len(elements_by_tag)}, "
+        f"CSS_SELECTOR '{css_selector}': {len(elements_by_css)}"
+    )
 
 try:
     driver.get("https://demowebshop.tricentis.com/")
